@@ -7,7 +7,7 @@ const Projects = () => {
       <div className="section-shell">
         <div className="mb-14 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
-            <p className="eyebrow">03 / Selected work</p>
+            <p className="eyebrow">04 / Selected work</p>
             <h2 className="section-title">Systems designed to do more than demo well.</h2>
           </div>
           <p className="section-copy lg:max-w-sm lg:text-right">A few projects where architecture, reliability, and a clear user experience meet.</p>

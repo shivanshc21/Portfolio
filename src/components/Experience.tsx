@@ -6,7 +6,7 @@ const Experience = () => {
     <section id="experience" className="bg-[#101a2b] py-24 text-white sm:py-32">
       <div className="section-shell">
         <div className="mb-14">
-          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-[#8fd1ff]"><span className="h-px w-8 bg-[#e49a45]" />04 / Journey</p>
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-[#8fd1ff]"><span className="h-px w-8 bg-[#e49a45]" />02 / Journey</p>
           <h2 className="max-w-2xl font-serif text-4xl leading-tight tracking-[-0.03em] text-white sm:text-5xl">Learning, shipping, and showing up.</h2>
         </div>
 

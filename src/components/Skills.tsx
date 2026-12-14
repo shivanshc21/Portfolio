@@ -23,7 +23,7 @@ const Skills = () => {
       <div className="section-shell">
         <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="eyebrow">02 / Toolkit</p>
+            <p className="eyebrow">03 / Toolkit</p>
             <h2 className="section-title">Tools for the whole journey.</h2>
           </div>
           <p className="section-copy sm:max-w-sm sm:text-right">From low-level problem solving to production-ready interfaces and data systems.</p>
