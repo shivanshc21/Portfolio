@@ -15,11 +15,13 @@
 
 - Professional, credible, systems-focused engineer persona — real work and measurable milestones over hype.
 - Editorial, polished tone; first-person/portfolio voice without exaggerated marketing copy.
+- Owner prefers to be labeled simply "Software engineer" (not "full stack") in the hero.
 
 ## Visual design & UX direction
 
 - Prior site used a dark neon theme with placeholder projects; replaced with a cleaner editorial portfolio style.
 - Responsive layout, improved navigation, subtle animations, clearly delineated sections (experience, projects, skills, coding profiles, achievements, leadership).
+- Hero title reads "Software engineer"; availability line states openness to both onsite and remote opportunities.
 - Lucide icons only (per project conventions); an unsupported icon was swapped to `Briefcase` — verify icon names exist in lucide-react before use.
 
 ## Decisions, constraints & rationale
@@ -35,3 +37,4 @@
 - Contact: since the form was removed, assume visitors reach out via resume-linked profiles (email/GitHub/LinkedIn links may need verification).
 - No real backend assumed; portfolio is fully static.
 - Resume is the single source of truth — if it changes, the site's data files must be updated in step.
+- Job search scope is broad (onsite + remote); confirm no location restrictions need stating.

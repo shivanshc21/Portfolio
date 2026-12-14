@@ -8,7 +8,7 @@ export const portfolioData = {
     linkedin: "https://linkedin.com/in/shivansh-chaurasiya-3ab6422a0",
     github: "https://github.com/shivanshc21",
     intro: "Software Engineer with full-stack exposure and production experience in C++, Python, JavaScript, and Go. I enjoy turning complex requirements into well-designed APIs, thoughtful data models, and dependable user experiences.",
-    location: "Jabalpur, Madhya Pradesh · Open to remote opportunities"
+    location: "Jabalpur, Madhya Pradesh · Open to onsite and remote opportunities"
   },
 
   about: {

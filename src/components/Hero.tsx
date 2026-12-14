@@ -33,7 +33,7 @@ const Hero = () => {
           <div className="max-w-3xl">
             <div className="animate-fade-in mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#8fd1ff]">
               <span className="h-px w-10 bg-[#e49a45]" />
-              Software engineer · full stack
+              Software engineer
             </div>
 
             <h1 className="animate-fade-in-up font-serif text-6xl leading-[0.98] tracking-[-0.05em] text-white sm:text-8xl">
