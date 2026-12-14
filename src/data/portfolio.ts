@@ -1,117 +1,136 @@
 export const portfolioData = {
   personal: {
     name: "Shivansh Chaurasiya",
-    tagline: "Software Developer | AI Enthusiast | Problem Solver",
+    role: "Software Engineer",
+    tagline: "Building reliable products from the API layer up.",
     email: "shivanshchaurasiya2004@gmail.com",
     phone: "+91-9795449504",
     linkedin: "https://linkedin.com/in/shivansh-chaurasiya-3ab6422a0",
     github: "https://github.com/shivanshc21",
-    intro: "A passionate software developer and competitive programmer pursuing B.Tech in Electronics and Communication Engineering at IIITDM Jabalpur. I specialize in full-stack development, building scalable web applications, and solving complex algorithmic challenges."
+    intro: "Software Engineer with full-stack exposure and production experience in C++, Python, JavaScript, and Go. I enjoy turning complex requirements into well-designed APIs, thoughtful data models, and dependable user experiences.",
+    location: "Jabalpur, Madhya Pradesh · Open to remote opportunities"
   },
 
   about: {
-    description: "I'm a dedicated software developer with a strong foundation in data structures, algorithms, and full-stack development. With 700+ problems solved on LeetCode and hands-on experience building production-ready applications, I combine theoretical knowledge with practical implementation. My expertise spans from designing RESTful APIs and event-driven architectures to implementing real-time communication systems and AI-powered features.",
+    description: "I work across the stack, from PostgreSQL schema design and optimized SQL to React interfaces and production debugging. My recent work includes fixing functional bugs and security vulnerabilities in Go services, building asynchronous document intelligence workflows, and designing event-driven systems that keep critical user flows responsive.",
     highlights: [
-      "Full-stack developer specializing in MERN stack",
-      "LeetCode Knight with 700+ problems solved",
-      "Experience with real-time systems and event-driven architecture",
-      "Passionate about building scalable, user-centric applications"
+      "Production experience shipping fixes in Go backend services",
+      "Full-stack development with React, FastAPI, Express, and Node.js",
+      "Strong DSA foundation: LeetCode Knight and CodeForces Specialist",
+      "Interested in reliable APIs, data systems, and developer tooling"
     ]
   },
 
   skills: {
-    frontend: ["React.js", "Redux", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
-    backend: ["Node.js", "Express.js", "REST APIs", "JWT", "Event-Driven Systems"],
-    aiml: ["LLM Integration", "Prompt Engineering", "Context-Aware Systems"],
-    databases: ["MongoDB", "MySQL", "PostgreSQL", "Mongoose"],
-    tools: ["Git", "GitHub", "Docker", "Postman"],
-    services: ["Cloudinary", "ImageKit", "Clerk", "Inngest", "Nodemailer", "Stripe"],
-    languages: ["C++", "Python", "JavaScript"]
+    languages: ["C++", "Python", "Go", "SQL", "HTML", "CSS", "JavaScript", "TypeScript"],
+    frameworks: ["React.js", "Express.js", "Node.js", "FastAPI"],
+    databases: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "pgvector"],
+    tools: ["Claude Code", "Git", "GitHub", "GitHub Copilot", "Postman", "Celery"],
+    services: ["Cloudinary", "Docker", "ImageKit", "Clerk", "Inngest", "Nodemailer"],
+    core: ["Data Structures and Algorithms", "REST APIs", "Relational Database Design", "Event-Driven Systems"],
+    coursework: ["DBMS", "Operating Systems", "Computer Networking", "Object-Oriented Programming"]
   },
 
   projects: [
     {
-      title: "PingUp - Social Networking Platform",
-      description: "A full-stack social media platform with real-time messaging, user profiles, follow functionality, and an LLM-powered chat assistant for context-aware reply suggestions.",
-      techStack: ["React.js", "Redux", "Express.js", "Node.js", "MongoDB", "SSE", "Inngest", "Clerk"],
+      title: "AgentFlow",
+      subtitle: "AI Document Intelligence Platform",
+      description: "A full-stack document intelligence platform that turns uploaded PDFs into searchable, structured answers through a multi-agent workflow.",
+      techStack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Redis", "Celery", "TypeScript", "Docker", "LangGraph"],
       features: [
-        "Real-time private messaging using Server-Sent Events (SSE)",
-        "Event-driven architecture with Inngest for service synchronization",
-        "LLM-powered chat assistant with context-aware suggestions",
-        "User profiles, follow system, and personalized discovery"
+        "Built a four-agent Retriever → Planner → Writer → Critic workflow",
+        "Offloaded PDF ingestion to Celery and Redis workers so API requests never block",
+        "Designed document, chunk, and embedding storage with vector indexing and metadata filtering",
+        "Delivered a Next.js frontend with four REST endpoints and one WebSocket endpoint"
+      ],
+      github: undefined,
+      category: "AI systems"
+    },
+    {
+      title: "PingUp",
+      subtitle: "Social Platform with Event-Driven Architecture",
+      description: "A social platform designed around modular APIs, authenticated user experiences, and reliable background workflows for notifications and synchronization.",
+      techStack: ["React.js", "React Router DOM", "Express.js", "Node.js", "MongoDB", "Clerk", "Inngest"],
+      features: [
+        "Built 19 REST APIs across auth, connections, posts, messaging, and media modules",
+        "Developed a React frontend with nine pages and Clerk authentication",
+        "Designed six asynchronous Inngest workflows for user sync and connection notifications",
+        "Scheduled unseen-message alerts without adding work to the request path"
       ],
       github: "https://github.com/shivanshc21/PingUp",
-      live: "#",
-      category: "fullstack"
+      category: "Full stack"
     },
     {
-      title: "Tomato - Food Delivery Platform",
-      description: "A comprehensive food delivery website with secure authentication, cart management, online payments via Stripe, and role-based access control.",
-      techStack: ["React.js", "Express.js", "Node.js", "MongoDB", "JWT", "Stripe"],
+      title: "VideoTube",
+      subtitle: "Scalable Video Hosting Backend",
+      description: "A video hosting backend focused on secure authentication, media workflows, and predictable cleanup of uploaded assets.",
+      techStack: ["Express.js", "Node.js", "MongoDB", "JavaScript", "JWT", "bcrypt", "Cloudinary"],
       features: [
-        "Secure user authentication with JWT and bcrypt",
-        "RESTful APIs for user, food catalog, and order management",
-        "Role-based access control for customers and admins",
-        "Stripe integration for secure payment processing"
-      ],
-      github: "https://github.com/shivanshc21/Tomato",
-      live: "#",
-      category: "fullstack"
-    },
-    {
-      title: "Video Tube Backend",
-      description: "A YouTube-style video hosting backend with comprehensive features including authentication, video management, engagement system, and subscription functionality.",
-      techStack: ["Express.js", "Node.js", "MongoDB", "JWT", "bcrypt", "Mongoose"],
-      features: [
-        "10+ core features: login, video upload, likes, comments, subscriptions",
-        "Secure authentication with access/refresh tokens",
-        "Industry-standard password hashing and session handling",
-        "Comment threads, video engagement, and subscription management"
+        "Secured 10+ routes with reusable dual-token JWT authentication",
+        "Used bcrypt hashing and httpOnly cookies for safer session handling",
+        "Built Cloudinary media handling with Multer for avatars and videos",
+        "Added automatic asset cleanup when media is deleted"
       ],
       github: "https://github.com/shivanshc21/VideoTube",
-      live: "#",
-      category: "backend"
+      category: "Backend"
     }
   ],
 
   experience: [
     {
-      title: "B.Tech in Electronics and Communication Engineering",
-      organization: "IIITDM Jabalpur",
-      period: "Aug 2023 - Present",
-      description: "CPI: 8.1 | Relevant Coursework: Data Structures and Algorithms, Computer Networking, OOP, Operating Systems, DBMS",
+      title: "Software Engineering Intern",
+      organization: "Rimo LLC.",
+      period: "Nov 2026 · Remote",
+      description: "Fixed 16 functional bugs and 3 security vulnerabilities in production Go backend services, using GCP Cloud Logging and Sentry to trace root causes. Owned issues end-to-end with Claude Code, shipping 14 merged pull requests through testing and code review.",
+      type: "work"
+    },
+    {
+      title: "Bachelor of Technology · Electronics and Communication Engineering",
+      organization: "Indian Institute of Information Technology Jabalpur",
+      period: "Aug 2023 – May 2027 · CPI 8.2",
+      description: "Relevant coursework: DBMS, Operating Systems, Computer Networking, and Object-Oriented Programming.",
       type: "education"
+    }
+  ],
+
+  codingProfiles: [
+    {
+      title: "LeetCode Knight",
+      metric: "2083 max rating",
+      description: "900+ problems solved",
+      icon: "trophy"
+    },
+    {
+      title: "CodeForces Specialist",
+      metric: "1528 max rating",
+      description: "300+ problems solved",
+      icon: "code"
     }
   ],
 
   achievements: [
     {
-      title: "LeetCode Knight",
-      description: "700+ problems solved with a maximum streak of 127 days",
+      title: "Flipkart GRID 8.0",
+      description: "Semi-finalist in the national-level software engineering competition.",
+      icon: "medal"
+    },
+    {
+      title: "LeetCode Biweekly Contest 184",
+      description: "Rank 585 of 35,747 — top 2% globally.",
       icon: "trophy"
     },
     {
-      title: "CodeChef 3-Star",
-      description: "250+ problems solved with 3-star rating",
-      icon: "star"
-    },
-    {
-      title: "CodeForces Pupil",
-      description: "Pupil rank with 250+ problems solved",
+      title: "CodeForces Educational Round 192",
+      description: "Rank 739 of 27,827 — top 2.7% globally.",
       icon: "award"
-    },
-    {
-      title: "Roborush 2.0 - 3rd Position",
-      description: "Secured 3rd position in robotics competition organized by Electronics and Robotics Society IIITDMJ",
-      icon: "medal"
     }
   ],
 
   volunteer: [
     {
-      title: "Core Member - Jagrati IITDMJ",
-      description: "Led social media strategy and community engagement, supporting educational programs for 100+ underprivileged children daily",
-      period: "Ongoing"
+      title: "Core Member · Jagrati IIITDMJ",
+      description: "Led social media outreach and community engagement to support educational initiatives for 100+ underprivileged children.",
+      period: "Community leadership"
     }
   ]
 };

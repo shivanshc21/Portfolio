@@ -1,86 +1,99 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Journey', href: '#experience' },
+  { name: 'Contact', href: '#contact' }
+];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' }
-  ];
-
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-    }
+  const scrollToSection = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    setIsMobileMenuOpen(false);
   };
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         isScrolled
-          ? 'bg-gray-900/95 backdrop-blur-md shadow-lg shadow-cyan-500/5'
-          : 'bg-transparent'
+          ? 'border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-xl'
+          : 'border-transparent bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <a
-            href="#home"
-            onClick={(e) => scrollToSection(e, '#home')}
-            className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent hover:scale-105 transition-transform"
-          >
+      <div className="section-shell flex h-[76px] items-center justify-between">
+        <a
+          href="#home"
+          onClick={(event) => scrollToSection(event, '#home')}
+          className="group flex items-center gap-3"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1271c4] font-serif text-lg font-bold text-white transition-transform group-hover:rotate-6">
             SC
-          </a>
+          </span>
+          <span className={`hidden text-sm font-semibold tracking-wide sm:block ${isScrolled ? 'text-[#16243a]' : 'text-white'}`}>
+            Shivansh Chaurasiya
+          </span>
+        </a>
 
-          <div className="hidden md:flex space-x-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => scrollToSection(e, link.href)}
-                className="text-gray-300 hover:text-cyan-400 transition-colors relative group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 group-hover:w-full transition-all duration-300"></span>
-              </a>
-            ))}
-          </div>
-
-          <button
-            className="md:hidden text-gray-300 hover:text-cyan-400 transition-colors"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        <div className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={(event) => scrollToSection(event, link.href)}
+              className={`relative text-sm font-medium transition-colors ${
+                isScrolled ? 'text-[#52647d] hover:text-[#1271c4]' : 'text-white/80 hover:text-white'
+              }`}
+            >
+              {link.name}
+              <span className="absolute -bottom-2 left-0 h-px w-0 bg-[#e49a45] transition-all duration-300 hover:w-full" />
+            </a>
+          ))}
         </div>
+
+        <a
+          href="#contact"
+          onClick={(event) => scrollToSection(event, '#contact')}
+          className={`hidden rounded-full px-4 py-2 text-sm font-semibold transition md:block ${
+            isScrolled
+              ? 'bg-[#16243a] text-white hover:bg-[#24344d]'
+              : 'border border-white/40 text-white hover:border-white hover:bg-white/10'
+          }`}
+        >
+          Let&apos;s talk
+        </a>
+
+        <button
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          className={`rounded-lg p-2 md:hidden ${isScrolled ? 'text-[#16243a]' : 'text-white'}`}
+          onClick={() => setIsMobileMenuOpen((open) => !open)}
+        >
+          {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-gray-900/98 backdrop-blur-md border-t border-gray-800">
-          <div className="px-4 py-4 space-y-3">
+        <div className="border-t border-slate-200 bg-white px-5 py-4 shadow-lg md:hidden">
+          <div className="space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => scrollToSection(e, link.href)}
-                className="block text-gray-300 hover:text-cyan-400 transition-colors py-2"
+                onClick={(event) => scrollToSection(event, link.href)}
+                className="block rounded-lg px-3 py-3 text-sm font-medium text-[#52647d] transition hover:bg-[#edf2f6] hover:text-[#1271c4]"
               >
                 {link.name}
               </a>
